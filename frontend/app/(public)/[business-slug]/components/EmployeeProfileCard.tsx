@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useTransform } from 'framer-motion'
-import { ChevronDown, Clock, Scissors, X } from 'lucide-react'
+import { ChevronDown, Clock, Scissors, Sparkles, X } from 'lucide-react'
+import { bookingSkinForCategory } from '@/lib/booking'
 import type { Business, Employee } from '../types'
 import { servicesForEmployee, workingHoursForEmployee } from '../utils'
 import { DAY_NAMES, DAY_ORDER, hoursLabel, todayDayOfWeek } from './BusinessInfoBar'
@@ -77,6 +78,8 @@ export function EmployeeProfileCard({ employee, origin, business, onClose }: Emp
   const byDay = new Map(hours.map((wh) => [wh.dayOfWeek, wh]))
   const serviceNames = employee ? servicesForEmployee(business.services, employee).map((s) => s.name) : []
   const faceClass = 'col-start-1 row-start-1'
+  const skin = bookingSkinForCategory(business.category)
+  const ServicesIcon = skin === 'CLASSIC' ? Scissors : Sparkles
 
   return (
     <AnimatePresence>
@@ -124,7 +127,7 @@ export function EmployeeProfileCard({ employee, origin, business, onClose }: Emp
                 <Avatar employee={employee} className="h-16 w-16 shrink-0 rounded-2xl text-2xl" />
                 <div className="min-w-0 pr-8">
                   <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--booking-cta-bg)]">
-                    {employee.isOwner ? 'Dueño · Profesional' : 'Profesional'}
+                    {employee.isOwner && skin === 'CLASSIC' ? 'Dueño · Profesional' : 'Profesional'}
                   </p>
                   <h3 id="employee-profile-name" className="truncate text-xl font-semibold">
                     {employee.name}
@@ -146,7 +149,7 @@ export function EmployeeProfileCard({ employee, origin, business, onClose }: Emp
               <div className="flex-1 space-y-5 overflow-y-auto p-5">
                 <section>
                   <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                    <Scissors className="h-4 w-4 text-[color:var(--booking-cta-bg)]" aria-hidden />
+                    <ServicesIcon className="h-4 w-4 text-[color:var(--booking-cta-bg)]" aria-hidden />
                     Servicios que realiza
                   </h4>
                   {serviceNames.length === 0 ? (

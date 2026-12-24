@@ -12,14 +12,16 @@ type TeamStripProps = {
   onOpenProfile: (employeeId: string, origin: { x: number; y: number; width: number; height: number }) => void
   /** Section heading, numbered by the page (the team is the first step). */
   title: string
+  /** Show the card even when there is a single professional (already selected, nothing to choose). */
+  showSolo?: boolean
 }
 
 const cardBase =
   'group relative flex w-[112px] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--booking-radius-card)] border bg-[color:var(--booking-card-bg)] shadow-[shadow:var(--booking-card-shadow)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:scale-[1.04] hover:shadow-xl motion-reduce:transform-none md:w-[128px]'
 
 /** Team picker: the client must choose who does the job before anything else. */
-export function TeamStrip({ employees, selectedEmployeeId, onSelect, onOpenProfile, title }: TeamStripProps) {
-  if (employees.length < 2) return null
+export function TeamStrip({ employees, selectedEmployeeId, onSelect, onOpenProfile, title, showSolo = false }: TeamStripProps) {
+  if (employees.length < (showSolo ? 1 : 2)) return null
 
   return (
     <section id="booking-team" className="scroll-mt-4" aria-labelledby="team-title">

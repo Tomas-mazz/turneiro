@@ -214,6 +214,7 @@ export default function BusinessBookingPage() {
         serviceIds?: string[]
         selectedDate?: string | null
         preferredEmployeeId?: string | null
+        addOnIds?: string[]
       }
       const team = business.employees ?? []
       const teamSize = team.length
@@ -247,6 +248,25 @@ export default function BusinessBookingPage() {
       }
       if (restored.length === 0) return
       setSelectedServices(restored)
+      // Extras are read again from the API, so a removed one or an old price is never brought back.
+      const addOnIds = parsed.addOnIds ?? []
+      if (restored.length === 1 && addOnIds.length > 0) {
+        const selectionId = restored[0].id
+        api
+          .get<{ id: string; name: string; price: number }[]>(`/businesses/${encodeURIComponent(slug)}/add-ons`, {
+            params: { selectionId },
+          })
+          .then(({ data }) => {
+            const addOns = data.filter((a) => addOnIds.includes(a.id))
+            if (addOns.length === 0) return
+            setSelectedServices((prev) =>
+              prev.length === 1 && prev[0].id === selectionId ? [{ ...prev[0], addOns }] : prev
+            )
+          })
+          .catch(() => {
+            // The booking still works without the extra; the total on screen shows it is not included.
+          })
+      }
       const { dateKey: today } = getNowInArgentina()
       if (parsed.selectedDate && parsed.selectedDate >= today) {
         setSelectedDate(parsed.selectedDate)
@@ -263,6 +283,7 @@ export default function BusinessBookingPage() {
       `booking:${slug}`,
       JSON.stringify({
         serviceIds: selectedServices.map((s) => s.id),
+        addOnIds: selectedServices.flatMap((s) => (s.addOns ?? []).map((a) => a.id)),
         selectedDate,
         preferredEmployeeId,
       })
@@ -715,6 +736,8 @@ export default function BusinessBookingPage() {
   // Steps go in order: professional → service → day → time → details. Each one unlocks the next.
   const showTeamStep = employees.length > 1
   const stepOffset = showTeamStep ? 1 : 0
+  // Beauty rubros also introduce a professional who works alone: not a step, her card is already selected.
+  const showSoloCard = layoutProps.skin !== 'CLASSIC' && employees.length === 1
   const servicesLocked = !agendaReady
   const dateLocked = servicesLocked || selectedServices.length === 0
   const slotPlaceholder = servicesLocked
@@ -754,7 +777,8 @@ export default function BusinessBookingPage() {
               selectedEmployeeId={preferredEmployeeId}
               onSelect={handleSelectEmployee}
               onOpenProfile={(employeeId, origin) => setProfile({ employeeId, origin })}
-              title="1. Elegí tu profesional"
+              title={showSoloCard ? 'Tu profesional' : '1. Elegí tu profesional'}
+              showSolo={showSoloCard}
             />
 
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
@@ -843,7 +867,7 @@ export default function BusinessBookingPage() {
                   }
                   dateLabel={selectedSlot ? dateLabel : null}
                   slot={selectedSlot}
-                  employeeName={showTeamStep ? preferredEmployee?.name ?? null : null}
+                  employeeName={showTeamStep || showSoloCard ? preferredEmployee?.name ?? null : null}
                   employeeMissing={servicesLocked}
                   clientName={clientName}
                   clientEmail={clientEmail}
@@ -903,7 +927,7 @@ export default function BusinessBookingPage() {
             services={selectedServices}
             dateLabel={dateLabel}
             slot={selectedSlot}
-            employeeName={showTeamStep ? preferredEmployee?.name ?? null : null}
+            employeeName={showTeamStep || showSoloCard ? preferredEmployee?.name ?? null : null}
             holdExpiresAt={createdAppointment.paymentHoldExpiresAt ?? null}
             clientName={clientName}
             clientEmail={clientEmail}
