@@ -182,7 +182,7 @@ export function ServicePicker({
                       }
                     }}
                     className={`flex w-full items-start text-left transition-colors ${
-                      compact ? 'gap-3 px-1 py-2.5' : 'gap-4 py-4 pl-1 pr-4 md:gap-5 md:py-5'
+                      compact ? 'gap-3 px-1 py-3.5' : 'gap-4 py-4 pl-1 pr-4 md:gap-5 md:py-5'
                     } ${serviceRowHover}`}
                   >
                     <span
@@ -196,12 +196,12 @@ export function ServicePicker({
                     <div className="min-w-0 flex-1">
                       {compact ? (
                         <>
-                          <div className={`flex items-start justify-between gap-3 text-[15px] font-medium leading-6 ${serviceNameColor}`}>
+                          <div className={`flex items-start justify-between gap-3 text-base font-medium leading-6 ${serviceNameColor}`}>
                             <span className="min-w-0">{s.name}</span>
                             {!hasSubServices && <span className="shrink-0">$ {s.price.toFixed(0)}</span>}
                           </div>
                           {(!hasSubServices || serviceShort) && (
-                            <p className={`truncate text-xs leading-5 ${serviceMetaColor}`}>
+                            <p className={`truncate text-[13px] leading-6 ${serviceMetaColor}`}>
                               {[hasSubServices ? '' : formatEstimatedDuration(s), serviceShort]
                                 .filter(Boolean)
                                 .join(' · ')}

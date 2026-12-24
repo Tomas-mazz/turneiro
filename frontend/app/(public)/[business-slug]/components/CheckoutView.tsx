@@ -332,7 +332,7 @@ export function CheckoutView({
                 <button
                   type="submit"
                   disabled={submitLoading}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#009EE3] py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#008ed6] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-[var(--booking-radius-control)] bg-[#009EE3] py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#008ed6] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitLoading ? (
                     'Cargando...'
