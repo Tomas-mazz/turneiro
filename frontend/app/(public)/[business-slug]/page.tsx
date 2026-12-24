@@ -32,6 +32,7 @@ import {
   CheckoutView,
   ServicePicker,
   SlotGrid,
+  SoloProfessional,
   TeamStrip,
   WorkGallery,
   EmployeeProfileCard,
@@ -770,15 +771,18 @@ export default function BusinessBookingPage() {
         >
           <div className="flex flex-col gap-5 pb-24 md:gap-6 lg:pb-0">
             <BusinessInfoBar business={business} />
-            <TeamStrip
-              employees={employees}
-              selectedEmployeeId={preferredEmployeeId}
-              onSelect={handleSelectEmployee}
-              onOpenProfile={(employeeId, origin) => setProfile({ employeeId, origin })}
-              title={showTeamStep ? '1. Elegí tu profesional' : 'Tu profesional'}
-            />
+            {employees.length === 1 ? (
+              <SoloProfessional employee={employees[0]} business={business} />
+            ) : (
+              <TeamStrip
+                employees={employees}
+                selectedEmployeeId={preferredEmployeeId}
+                onSelect={handleSelectEmployee}
+                onOpenProfile={(employeeId, origin) => setProfile({ employeeId, origin })}
+              />
+            )}
 
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
               <section
                 id="booking-services"
                 className={`${sectionCardClass} scroll-mt-4`}
