@@ -28,7 +28,7 @@ export function SlotGrid({
     return (
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" aria-busy="true" aria-label="Cargando horarios">
         {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="h-11 animate-pulse rounded-lg bg-[color:var(--booking-control-bg)]" />
+          <div key={i} className="h-11 animate-pulse rounded-[var(--booking-radius-control)] bg-[color:var(--booking-control-bg)]" />
         ))}
       </div>
     )
@@ -46,7 +46,7 @@ export function SlotGrid({
             type="button"
             onClick={() => onSelect(slot)}
             aria-pressed={selected}
-            className={`h-11 rounded-lg text-sm font-medium transition-colors ${
+            className={`h-11 rounded-[var(--booking-radius-control)] text-sm font-medium transition-colors ${
               selected
                 ? 'bg-[color:var(--booking-selected-bg)] text-[color:var(--booking-selected-fg)]'
                 : 'border border-[color:var(--booking-border)] bg-[color:var(--booking-control-bg)] text-[color:var(--booking-control-text)] hover:bg-[color:var(--booking-control-hover)]'

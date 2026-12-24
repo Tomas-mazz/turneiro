@@ -1,7 +1,10 @@
 'use client'
 
+import type { BookingSkin } from '@/lib/booking'
+
 type BusinessHeroProps = {
   name: string
+  skin?: BookingSkin
   description: string | null
   logo?: string | null
   coverPhoto: string | null
@@ -12,10 +15,13 @@ type BusinessHeroProps = {
 
 const HERO_VIDEO_MOBILE = '/videos/InitialVideoMb_optimized.mp4'
 const HERO_VIDEO_DESKTOP = '/videos/InitalVideoDk_optimized.mp4'
+/** Beauty rubros use a salon photo instead of the generic default videos. */
+const HERO_PHOTO_BEAUTY = '/landing/salon.jpg'
 
 /** Cover banner at the top of the one-page booking: cover media, logo, name and description. */
 export function BusinessHero({
   name,
+  skin = 'CLASSIC',
   description,
   logo,
   coverPhoto,
@@ -24,9 +30,12 @@ export function BusinessHero({
   coverVideoMobile,
 }: BusinessHeroProps) {
   const hasCover = !!(coverVideo || coverPhoto || coverVideoMobile || coverPhotoMobile)
-  const mobileVideo = hasCover ? coverVideoMobile || coverVideo : HERO_VIDEO_MOBILE
-  const mobilePhoto = coverPhotoMobile || coverPhoto
-  const desktopVideo = hasCover ? coverVideo : HERO_VIDEO_DESKTOP
+  const useDefaultVideo = !hasCover && skin === 'CLASSIC'
+  const defaultPhoto = !hasCover && skin !== 'CLASSIC' ? HERO_PHOTO_BEAUTY : null
+  const mobileVideo = useDefaultVideo ? HERO_VIDEO_MOBILE : coverVideoMobile || coverVideo
+  const mobilePhoto = coverPhotoMobile || coverPhoto || defaultPhoto
+  const desktopVideo = useDefaultVideo ? HERO_VIDEO_DESKTOP : coverVideo
+  const desktopPhoto = coverPhoto || defaultPhoto
   const mediaClass = 'absolute inset-0 h-full w-full object-cover'
 
   const renderMedia = (video: string | null | undefined, photo: string | null | undefined) =>
@@ -43,9 +52,9 @@ export function BusinessHero({
   return (
     <section className="relative w-full overflow-hidden rounded-b-3xl md:rounded-b-[2.5rem]">
       <div className="absolute inset-0 md:hidden">{renderMedia(mobileVideo, mobilePhoto)}</div>
-      <div className="absolute inset-0 hidden md:block">{renderMedia(desktopVideo, coverPhoto)}</div>
+      <div className="absolute inset-0 hidden md:block">{renderMedia(desktopVideo, desktopPhoto)}</div>
       {/* Darker at the top (header) and bottom (title), lighter in the middle so the photo shows. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/80" aria-hidden />
+      <div className="absolute inset-0" style={{ backgroundImage: 'var(--booking-hero-overlay)' }} aria-hidden />
 
       <div className="relative mx-auto flex min-h-[300px] w-full max-w-4xl flex-col justify-end gap-3 px-4 pb-8 pt-24 md:min-h-[400px] md:px-6 md:pb-10 lg:max-w-6xl lg:px-8">
         {logo && (

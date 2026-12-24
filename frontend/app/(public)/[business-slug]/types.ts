@@ -20,6 +20,7 @@ export type Business = {
   id: string
   name: string
   slug: string
+  category?: string | null
   description: string | null
   logo?: string | null
   coverPhoto: string | null
@@ -84,8 +85,6 @@ export type Business = {
     publicUseGradient?: boolean | null
   } | null
 }
-
-export type Step = 'hero' | 'service' | 'date' | 'time' | 'form' | 'payment' | 'done'
 
 export type ServiceOption = {
   id: string

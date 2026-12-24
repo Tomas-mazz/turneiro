@@ -187,10 +187,10 @@ export function ServiceAddOnsSection({ visible, client, services, subServicesByS
 
   return (
     <section className="mt-10 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-semibold text-neutral-900">Adicionales</h2>
+      <h2 className="text-lg font-semibold text-neutral-900">Extra en la reserva</h2>
       <p className="mt-1 text-sm text-neutral-600">
-        Opciones extra con precio (por ejemplo nail art). Marcá el servicio completo para todos los
-        subservicios, o solo subservicios puntuales.
+        Ofrecé un solo extra al reservar: el más pedido (por ejemplo nail art). El resto se agrega
+        directamente en el local. Marcá en qué servicios aparece.
       </p>
 
       {error && (
@@ -257,6 +257,7 @@ export function ServiceAddOnsSection({ visible, client, services, subServicesByS
             )}
           </ul>
 
+          {(items.length === 0 || editingId) && (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4 border-t border-neutral-200 pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-neutral-800">
@@ -342,6 +343,12 @@ export function ServiceAddOnsSection({ visible, client, services, subServicesByS
               {saving ? 'Guardando…' : editingId ? 'Actualizar adicional' : 'Guardar adicional'}
             </button>
           </form>
+          )}
+          {items.length > 1 && (
+            <p className="mt-4 text-xs text-amber-800">
+              Tenés más de un extra: en cada servicio se ofrece solo el primero que cargaste. Eliminá los que no uses.
+            </p>
+          )}
         </>
       )}
     </section>

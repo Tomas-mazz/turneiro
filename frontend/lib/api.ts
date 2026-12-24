@@ -217,11 +217,6 @@ export async function deleteAdminBusinessServiceAddOn(
   await api.delete(`/admin/businesses/${businessId}/service-add-ons/${addOnId}`)
 }
 
-export async function getAppointments(): Promise<AppointmentListItem[]> {
-  const { data } = await api.get<AppointmentListItem[]>('/appointments')
-  return data
-}
-
 export async function getAppointmentsByPhone(
   phone: string
 ): Promise<AppointmentListItem[]> {
@@ -898,23 +893,10 @@ export async function updateBusinessSettings(
   return data
 }
 
-export type MercadoPagoOAuthStatus = {
-  connected: boolean
-  connectionType: 'OAUTH' | 'MANUAL' | null
-  accountId: string | null
-  connectedAt: string | null
-  tokenExpiresAt: string | null
-}
-
 export async function getMercadoPagoOAuthAuthUrl(returnUrl: string): Promise<{ authUrl: string }> {
   const { data } = await api.get<{ authUrl: string }>('/mercadopago/oauth/auth', {
     params: { returnUrl },
   })
-  return data
-}
-
-export async function getMercadoPagoOAuthStatus(): Promise<MercadoPagoOAuthStatus> {
-  const { data } = await api.get<MercadoPagoOAuthStatus>('/mercadopago/oauth/status')
   return data
 }
 

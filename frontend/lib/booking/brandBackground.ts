@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { mixHex } from './colorMix'
 import { normalizeHex6 } from './luminance'
 import {
@@ -68,17 +67,6 @@ export function bookingDerivedBackground(input: Input): Output {
   }
 }
 
-export function bookingBackgroundStyle(input: Input): CSSProperties {
-  const out = bookingDerivedBackground(input)
-  return {
-    backgroundColor: out.backgroundHex,
-    ...(out.backgroundImage ? { backgroundImage: out.backgroundImage } : {}),
-    backgroundRepeat: 'no-repeat',
-    backgroundSize: 'cover',
-  }
-}
-
-
 export type BookingBackgroundSettings = {
   publicPageBackgroundDark?: string | null
   publicPageBackgroundLight?: string | null
@@ -90,7 +78,8 @@ export type BookingBackgroundSettings = {
 /** Page background for a business's booking page; shared by the page and its loading skeleton. */
 export function resolveBookingPageBackground(
   isDarkTheme: boolean,
-  settings: BookingBackgroundSettings | null | undefined
+  settings: BookingBackgroundSettings | null | undefined,
+  category?: string | null
 ): Output {
   return bookingDerivedBackground({
     brandColor: settings?.publicBrandColor ?? null,
@@ -100,7 +89,8 @@ export function resolveBookingPageBackground(
     legacyBackground: resolvePublicPageBackground(
       isDarkTheme,
       settings?.publicPageBackgroundDark ?? null,
-      settings?.publicPageBackgroundLight ?? null
+      settings?.publicPageBackgroundLight ?? null,
+      category
     ),
   })
 }

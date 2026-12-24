@@ -297,7 +297,3 @@ export function resolveAdminPlatformMenu(): ResolvedSidebarMenu {
 export function resolveSellerPlatformMenu(): ResolvedSidebarMenu {
   return resolveDefinition(SELLER_PLATFORM_DEF, 'SELLER')
 }
-
-export function flattenResolvedMenu(menu: ResolvedSidebarMenu): ResolvedMenuItem[] {
-  return [...menu.standalone, ...menu.sections.flatMap((s) => s.items)]
-}

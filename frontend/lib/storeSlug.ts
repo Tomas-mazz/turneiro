@@ -20,13 +20,3 @@ export function getStoreSlugFromWindow(): string | null {
   if (typeof window === 'undefined') return null
   return getStoreSlugFromHostname(window.location.hostname)
 }
-
-/** Admin panel on apex (no store context). */
-export function getMainAppOrigin(): string {
-  if (typeof window === 'undefined') return ''
-  const env = process.env.NEXT_PUBLIC_MAIN_APP_ORIGIN?.replace(/\/$/, '')
-  if (env) return env
-  const host = window.location.hostname.toLowerCase()
-  if (host.endsWith('.turneiro.com')) return `${window.location.protocol}//turneiro.com`
-  return `${window.location.protocol}//${window.location.host}`
-}

@@ -4,6 +4,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createAdminBusiness, uploadAdminFile } from '@/lib/api'
+import { BUSINESS_CATEGORIES } from '@/lib/businessCategories'
+import { defaultThemeForCategory } from '@/lib/booking'
 import type { CreateBusinessBody } from '@/types'
 
 function slugify(text: string): string {
@@ -147,7 +149,7 @@ export default function AdminNewBusinessPage() {
         category: form.category.trim(),
         ownerName: form.ownerName.trim(),
         paymentRequired: form.paymentRequired,
-        theme: 'DARK',
+        theme: defaultThemeForCategory(form.category),
       }
       if (form.description?.trim()) body.description = form.description.trim()
       if (form.phone?.trim()) body.phone = form.phone.trim()
@@ -276,11 +278,11 @@ export default function AdminNewBusinessPage() {
             onChange={handleChange}
             className={`w-full rounded-lg border px-3 py-2 focus:ring-1 ${fieldErrors.category ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-neutral-300 focus:border-neutral-500 focus:ring-neutral-500'}`}
           >
-            <option value="barbershop">Barbería</option>
-            <option value="salon">Salón</option>
-            <option value="wellness">Wellness / estética</option>
-            <option value="spa">Spa</option>
-            <option value="other">Otro</option>
+            {BUSINESS_CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
           </select>
           {fieldErrors.category && (
             <p className="mt-0.5 text-sm text-red-600" role="alert">{fieldErrors.category}</p>

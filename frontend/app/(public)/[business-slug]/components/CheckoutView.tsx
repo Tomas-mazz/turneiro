@@ -45,7 +45,7 @@ type CheckoutViewProps = {
 }
 
 const cardClass =
-  'rounded-2xl border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] p-4 shadow-sm md:p-5'
+  'rounded-[var(--booking-radius-card)] border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] p-4 shadow-[shadow:var(--booking-card-shadow)] md:p-5'
 const optionClass = (active: boolean) =>
   `flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
     active
@@ -332,7 +332,7 @@ export function CheckoutView({
                 <button
                   type="submit"
                   disabled={submitLoading}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#009EE3] py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#008ed6] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-[var(--booking-radius-control)] bg-[#009EE3] py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#008ed6] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitLoading ? (
                     'Cargando...'
@@ -347,7 +347,7 @@ export function CheckoutView({
                 <button
                   type="submit"
                   disabled={submitLoading}
-                  className="w-full rounded-lg bg-[color:var(--booking-cta-bg)] py-3.5 font-semibold text-[color:var(--booking-cta-fg)] shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-[var(--booking-radius-control)] bg-[color:var(--booking-cta-bg)] py-3.5 font-semibold text-[color:var(--booking-cta-fg)] shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {submitLoading ? 'Reservando...' : 'Reservar'}
                 </button>

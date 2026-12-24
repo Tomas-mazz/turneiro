@@ -1404,7 +1404,7 @@ export default function AdminBusinessSetupPage() {
 
           {business &&
             id &&
-            (business.category === 'wellness' || business.category === 'salon') && (
+            ['wellness', 'salon', 'manicure'].includes(business.category) && (
               <ServiceAddOnsSection
                 visible
                 client={{ kind: 'admin', businessId: id }}

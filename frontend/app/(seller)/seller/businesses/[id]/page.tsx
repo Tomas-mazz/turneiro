@@ -8,6 +8,7 @@ import {
   updateSellerBusiness,
   uploadSellerFile,
 } from '@/lib/api'
+import { BUSINESS_CATEGORIES } from '@/lib/businessCategories'
 import type { SellerBusinessDetail, UpdateSellerBusinessBody } from '@/types'
 
 type FormState = {
@@ -292,11 +293,11 @@ export default function SellerBusinessPage() {
               onChange={handleChange}
               className="w-full rounded-lg border border-neutral-300 px-3 py-2 focus:border-neutral-500 focus:ring-1 focus:ring-neutral-500"
             >
-              <option value="barbershop">Barbería</option>
-              <option value="salon">Salón</option>
-              <option value="wellness">Wellness / estética</option>
-              <option value="spa">Spa</option>
-              <option value="other">Otro</option>
+              {BUSINESS_CATEGORIES.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
             </select>
           </div>
 

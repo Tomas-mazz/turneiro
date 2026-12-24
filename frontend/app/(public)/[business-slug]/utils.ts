@@ -56,11 +56,3 @@ export function getNowInArgentina(): { dateKey: string; timeStr: string } {
   const timeStr = parts.slice(0, 5) // HH:MM (some envs return HH:MM:SS)
   return { dateKey, timeStr }
 }
-
-export function getMonthStart(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), 1)
-}
-
-export function getMonthEnd(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth() + 1, 0)
-}

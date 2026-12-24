@@ -2,6 +2,7 @@
 import 'dotenv/config'
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcryptjs'
+import { MANICURE_DEMO_SLUG, seedManicureDemo } from './seedManicure'
 
 const prisma = new PrismaClient()
 
@@ -226,11 +227,14 @@ async function main() {
     console.log('Citas de demo creadas:', demoAppointments.length)
   }
 
+  await seedManicureDemo(prisma)
+
   console.log('---')
   console.log('Seed listo. Podés iniciar sesión en el frontend con:')
   console.log('  Owner:    ', DEMO_OWNER_EMAIL, '/', DEMO_OWNER_PASSWORD, '→ /dashboard')
   console.log('  Admin:    ', ADMIN_EMAIL, '→ /admin')
   console.log('  Página pública: http://localhost:3000/' + DEMO_SLUG)
+  console.log('  Manicura:       http://localhost:3000/' + MANICURE_DEMO_SLUG)
 }
 
 main()

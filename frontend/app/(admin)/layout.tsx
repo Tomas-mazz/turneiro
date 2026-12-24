@@ -162,7 +162,6 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                 setMobileOpen(false)
                 router.push(href)
               }}
-              forceExpanded
               header={
                 <div className={`border-b ${panel.navBorder} pb-4`}>
                   <p className={`text-xs font-medium uppercase tracking-wide ${panel.labelMuted}`}>
@@ -193,7 +192,6 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                   setMobileOpen(false)
                   router.push(href)
                 }}
-                forceExpanded
                 header={
                   <div className={`border-b ${panel.navBorder} pb-3`}>
                     <p className={`text-xs font-medium uppercase tracking-wide ${panel.labelMuted}`}>

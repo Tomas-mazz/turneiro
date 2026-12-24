@@ -51,6 +51,7 @@ import { PublicDefaultThemeSection } from './components/PublicDefaultThemeSectio
 import {
   DEFAULT_PUBLIC_PAGE_BG_DARK,
   DEFAULT_PUBLIC_PAGE_BG_LIGHT,
+  defaultPublicPageBackground,
 } from '@/lib/publicPageBackground'
 import type {
   ServiceListItem,
@@ -171,6 +172,7 @@ export function DashboardContent({ section = 'all' }: { section?: DashboardSecti
   const [workingHoursError, setWorkingHoursError] = useState<string | null>(null)
   const [workingHoursJustSaved, setWorkingHoursJustSaved] = useState(false)
   const [fontFamily, setFontFamily] = useState<FontFamilyKey>('ROBOTO')
+  const [category, setCategory] = useState<string | null>(null)
   const [bgDarkHex, setBgDarkHex] = useState(DEFAULT_PUBLIC_PAGE_BG_DARK)
   const [bgLightHex, setBgLightHex] = useState(DEFAULT_PUBLIC_PAGE_BG_LIGHT)
   const [publicBrandColor, setPublicBrandColor] = useState<string | null>(null)
@@ -226,6 +228,7 @@ export function DashboardContent({ section = 'all' }: { section?: DashboardSecti
       .then((b) => {
         setBusinessTitle(`${b.name} - Configuración`)
         setCapabilities((b as any).capabilities ?? null)
+        setCategory(b.category)
       })
       .catch(() => setBusinessTitle('Configuración'))
   }, [])
@@ -1042,7 +1045,6 @@ export function DashboardContent({ section = 'all' }: { section?: DashboardSecti
             setMobileAddSubOpen={setMobileAddSubOpen}
             newSubService={newSubService}
             setNewSubService={setNewSubService}
-            editingSubService={editingSubService}
             setEditingSubService={setEditingSubService}
             onClose={() => {
               setSubServicesModalId(null)
@@ -1300,8 +1302,8 @@ export function DashboardContent({ section = 'all' }: { section?: DashboardSecti
                 brandColor={publicBrandColor}
                 intensity={publicBrandIntensity}
                 useGradient={publicUseGradient}
-                legacyDarkHex={bgDarkHex}
-                legacyLightHex={bgLightHex}
+                legacyDarkHex={bgDarkHex === DEFAULT_PUBLIC_PAGE_BG_DARK ? defaultPublicPageBackground(true, category) : bgDarkHex}
+                legacyLightHex={bgLightHex === DEFAULT_PUBLIC_PAGE_BG_LIGHT ? defaultPublicPageBackground(false, category) : bgLightHex}
                 onBrandColor={setPublicBrandColor}
                 onIntensity={setPublicBrandIntensity}
                 onUseGradient={setPublicUseGradient}
@@ -1325,7 +1327,7 @@ export function DashboardContent({ section = 'all' }: { section?: DashboardSecti
                   {restoringAppearanceDefaults ? 'Restaurando...' : 'Restaurar colores por defecto'}
                 </button>
                 <p className="mt-2 text-xs text-neutral-500">
-                  Vuelve al estilo original: sin color de marca/gradiente y con fondo oscuro {DEFAULT_PUBLIC_PAGE_BG_DARK} / claro {DEFAULT_PUBLIC_PAGE_BG_LIGHT}.
+                  Vuelve al estilo original: sin color de marca/gradiente y con fondo oscuro {defaultPublicPageBackground(true, category)} / claro {defaultPublicPageBackground(false, category)}.
                 </p>
               </div>
             </>

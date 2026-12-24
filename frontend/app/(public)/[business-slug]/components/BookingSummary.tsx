@@ -58,7 +58,7 @@ export function BookingSummary({
         : null
 
   const primaryBtnClass =
-    'w-full rounded-lg bg-[color:var(--booking-cta-bg)] py-3 font-semibold text-[color:var(--booking-cta-fg)] shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
+    'w-full rounded-[var(--booking-radius-control)] bg-[color:var(--booking-cta-bg)] py-3 font-semibold text-[color:var(--booking-cta-fg)] shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
 
   return (
     <div className="flex flex-col gap-5">

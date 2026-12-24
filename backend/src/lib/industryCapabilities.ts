@@ -5,7 +5,7 @@ export type IndustryCapabilities = {
   allowSubServices: boolean
   /** Whether advanced public-page branding controls are enabled (brand color, intensity, gradient, backgrounds). */
   allowBrandingAdvanced: boolean
-  /** Optional paid extras (adicionales) scoped to services/subservices; wellness/salón only for now. */
+  /** Optional paid extras (adicionales) scoped to services/subservices; wellness/salón/manicura only for now. */
   allowServiceAddOns: boolean
 }
 
@@ -40,6 +40,15 @@ export function capabilitiesForCategory(category: string | null | undefined): In
     }
   }
 
+  // Same as salon but with a flat service list: one row per service, no variants.
+  if (c === 'manicure') {
+    return {
+      allowSubServices: false,
+      allowBrandingAdvanced: true,
+      allowServiceAddOns: true,
+    }
+  }
+
   if (c === 'wellness' || c === 'salon') {
     return {
       allowSubServices: true,
@@ -48,7 +57,7 @@ export function capabilitiesForCategory(category: string | null | undefined): In
     }
   }
 
-  // Default: keep current behavior (manicura / estética genérica stays as-is for subservices + branding).
+  // Default: keep current behavior (spa / other rubros keep subservices + branding).
   return {
     allowSubServices: true,
     allowBrandingAdvanced: true,

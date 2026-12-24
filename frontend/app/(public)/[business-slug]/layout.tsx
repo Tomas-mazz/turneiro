@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import type { CSSProperties } from 'react'
 import {
   bookingPageCssVars,
+  bookingSkinForCategory,
   resolveBookingPageBackground,
   type BookingBackgroundSettings,
 } from '@/lib/booking'
@@ -15,6 +16,7 @@ type PublicBusinessMeta = {
   coverPhoto: string | null
   address: string | null
   theme?: string | null
+  category?: string | null
   settings?: BookingBackgroundSettings | null
 }
 
@@ -91,11 +93,14 @@ export default async function BusinessLayout({
   // Paint the shop's colors from the server so the loading skeleton already matches the page.
   const business = lookup.status === 'found' ? lookup.business : null
   const isDarkTheme = business?.theme?.toUpperCase() !== 'LIGHT'
-  const background = resolveBookingPageBackground(isDarkTheme, business?.settings)
+  const background = resolveBookingPageBackground(isDarkTheme, business?.settings, business?.category)
   const style: CSSProperties = {
     backgroundColor: background.backgroundHex,
     ...(background.backgroundImage ? { backgroundImage: background.backgroundImage } : {}),
-    ...bookingPageCssVars(background.backgroundHex),
+    ...bookingPageCssVars(background.backgroundHex, {
+      skin: bookingSkinForCategory(business?.category),
+      brandColor: business?.settings?.publicBrandColor,
+    }),
   }
 
   return <div style={style}>{children}</div>
