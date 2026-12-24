@@ -736,8 +736,6 @@ export default function BusinessBookingPage() {
   // Steps go in order: professional → service → day → time → details. Each one unlocks the next.
   const showTeamStep = employees.length > 1
   const stepOffset = showTeamStep ? 1 : 0
-  // Beauty rubros also introduce a professional who works alone: not a step, her card is already selected.
-  const showSoloCard = layoutProps.skin !== 'CLASSIC' && employees.length === 1
   const servicesLocked = !agendaReady
   const dateLocked = servicesLocked || selectedServices.length === 0
   const slotPlaceholder = servicesLocked
@@ -777,8 +775,7 @@ export default function BusinessBookingPage() {
               selectedEmployeeId={preferredEmployeeId}
               onSelect={handleSelectEmployee}
               onOpenProfile={(employeeId, origin) => setProfile({ employeeId, origin })}
-              title={showSoloCard ? 'Tu profesional' : '1. Elegí tu profesional'}
-              showSolo={showSoloCard}
+              title={showTeamStep ? '1. Elegí tu profesional' : 'Tu profesional'}
             />
 
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
@@ -867,7 +864,7 @@ export default function BusinessBookingPage() {
                   }
                   dateLabel={selectedSlot ? dateLabel : null}
                   slot={selectedSlot}
-                  employeeName={showTeamStep || showSoloCard ? preferredEmployee?.name ?? null : null}
+                  employeeName={preferredEmployee?.name ?? null}
                   employeeMissing={servicesLocked}
                   clientName={clientName}
                   clientEmail={clientEmail}
@@ -927,7 +924,7 @@ export default function BusinessBookingPage() {
             services={selectedServices}
             dateLabel={dateLabel}
             slot={selectedSlot}
-            employeeName={showTeamStep || showSoloCard ? preferredEmployee?.name ?? null : null}
+            employeeName={preferredEmployee?.name ?? null}
             holdExpiresAt={createdAppointment.paymentHoldExpiresAt ?? null}
             clientName={clientName}
             clientEmail={clientEmail}
