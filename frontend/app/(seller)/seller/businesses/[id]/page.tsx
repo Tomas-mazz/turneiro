@@ -9,6 +9,7 @@ import {
   uploadSellerFile,
 } from '@/lib/api'
 import { BUSINESS_CATEGORIES } from '@/lib/businessCategories'
+import { defaultThemeForCategory } from '@/lib/booking'
 import type { SellerBusinessDetail, UpdateSellerBusinessBody } from '@/types'
 
 type FormState = {
@@ -175,6 +176,8 @@ export default function SellerBusinessPage() {
         slug: form.slug.trim(),
         category: form.category.trim(),
       }
+      // A new rubro starts with its own default look; otherwise keep the theme the owner chose.
+      if (business && body.category !== business.category) body.theme = defaultThemeForCategory(body.category)
       body.description = form.description.trim() || null
       body.phone = form.phone.trim() || null
       body.email = form.email.trim() || null
