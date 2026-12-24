@@ -3,13 +3,11 @@ export {
   relativeLuminanceFromHex,
   isDarkUiForBackground,
 } from './luminance'
-export { bookingPageCssVars, bookingPageCssVarsFromTheme } from './bookingPageCssVars'
+export { bookingPageCssVars } from './bookingPageCssVars'
 export { bookingSkinForCategory, defaultThemeForCategory } from './bookingSkin'
 export type { BookingSkin } from './bookingSkin'
-export { primaryCtaTextClass } from './primaryCta'
-export { mixHex, mixTowardBlack } from './colorMix'
+export { mixHex } from './colorMix'
 export {
-  bookingBackgroundStyle,
   bookingDerivedBackground,
   resolveBookingPageBackground,
 } from './brandBackground'

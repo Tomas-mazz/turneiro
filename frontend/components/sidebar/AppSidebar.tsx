@@ -17,8 +17,6 @@ export type AppSidebarProps = {
   /** Footer inside scroll area or below */
   footer?: React.ReactNode
   className?: string
-  /** Force expanded layout (e.g. mobile drawer) */
-  forceExpanded?: boolean
 }
 
 export function AppSidebar({
@@ -29,7 +27,6 @@ export function AppSidebar({
   header,
   footer,
   className = '',
-  forceExpanded = false,
 }: AppSidebarProps) {
   const [openSectionId, setOpenSectionId] = useState<string | null>(null)
 

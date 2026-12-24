@@ -1045,7 +1045,6 @@ export function DashboardContent({ section = 'all' }: { section?: DashboardSecti
             setMobileAddSubOpen={setMobileAddSubOpen}
             newSubService={newSubService}
             setNewSubService={setNewSubService}
-            editingSubService={editingSubService}
             setEditingSubService={setEditingSubService}
             onClose={() => {
               setSubServicesModalId(null)

@@ -12,17 +12,6 @@ type Props = {
   setMobileAddSubOpen: (open: boolean) => void
   newSubService: Record<string, { name: string; price: string; duration: string }>
   setNewSubService: (updater: any) => void
-  editingSubService: Record<
-    string,
-    {
-      name?: string
-      price?: string
-      duration?: string
-      shortDescription?: string
-      description?: string
-      isActive?: boolean
-    }
-  >
   setEditingSubService: (updater: any) => void
   onClose: () => void
   onAddSubService: (e: React.FormEvent, serviceId: string) => void
@@ -40,7 +29,6 @@ export function SubServicesModal({
   setMobileAddSubOpen,
   newSubService,
   setNewSubService,
-  editingSubService,
   setEditingSubService,
   onClose,
   onAddSubService,

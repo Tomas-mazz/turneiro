@@ -86,8 +86,6 @@ export type Business = {
   } | null
 }
 
-export type Step = 'hero' | 'service' | 'date' | 'time' | 'form' | 'payment' | 'done'
-
 export type ServiceOption = {
   id: string
   name: string

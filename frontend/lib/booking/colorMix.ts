@@ -23,8 +23,3 @@ export function mixHex(fromHex: string, toHex: string, t: number): string {
   const out = (n: number) => n.toString(16).padStart(2, '0').toUpperCase()
   return `#${out(r)}${out(g)}${out(bl)}`
 }
-
-/** Subtle border on a light tinted surface (darken a bit toward black). */
-export function mixTowardBlack(surfaceHex: string, amount: number): string {
-  return mixHex(surfaceHex, '#0a0a0a', amount)
-}

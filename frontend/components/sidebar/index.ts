@@ -9,7 +9,6 @@ export {
   resolveShopMenu,
   resolveAdminPlatformMenu,
   resolveSellerPlatformMenu,
-  flattenResolvedMenu,
 } from './menuConfig'
 export { getSidebarIcon } from './iconMap'
 export { isSidebarPathActive, findSectionIdForPath } from './utils'

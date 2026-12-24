@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { mixHex } from './colorMix'
 import { normalizeHex6 } from './luminance'
 import {
@@ -67,17 +66,6 @@ export function bookingDerivedBackground(input: Input): Output {
     backgroundImage: `radial-gradient(120% 90% at 18% 8%, ${hi} 0%, ${backgroundHex} 55%), linear-gradient(135deg, ${lo}, ${backgroundHex})`,
   }
 }
-
-export function bookingBackgroundStyle(input: Input): CSSProperties {
-  const out = bookingDerivedBackground(input)
-  return {
-    backgroundColor: out.backgroundHex,
-    ...(out.backgroundImage ? { backgroundImage: out.backgroundImage } : {}),
-    backgroundRepeat: 'no-repeat',
-    backgroundSize: 'cover',
-  }
-}
-
 
 export type BookingBackgroundSettings = {
   publicPageBackgroundDark?: string | null
