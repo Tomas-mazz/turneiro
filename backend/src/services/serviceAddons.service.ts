@@ -57,6 +57,10 @@ async function validateScopeBelongsToBusiness(
   }
 }
 
+/**
+ * The booking offers a single extra per service to keep it short; anything else is added at the shop.
+ * Businesses with several (from before this rule) offer the one they created first.
+ */
 export async function listApplicableAddOnsForSelection(
   businessId: string,
   selectionId: string
@@ -79,7 +83,8 @@ export async function listApplicableAddOnsForSelection(
         ],
       },
       select: { id: true, name: true, price: true },
-      orderBy: { name: 'asc' },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      take: 1,
     })
   }
 
@@ -96,7 +101,8 @@ export async function listApplicableAddOnsForSelection(
       serviceScopes: { some: { serviceId: svc.id } },
     },
     select: { id: true, name: true, price: true },
-    orderBy: { name: 'asc' },
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    take: 1,
   })
 }
 
@@ -129,6 +135,9 @@ export async function createServiceAddOnForBusiness(
   input: CreateServiceAddOnInput
 ): Promise<ServiceAddOnAdminItem> {
   await assertAllowServiceAddOns(businessId)
+  if ((await prisma.serviceAddOn.count({ where: { businessId } })) > 0) {
+    throw new IndustryCapabilityError('Ya tenés un extra cargado. Editalo o eliminalo para ofrecer otro.')
+  }
   await validateScopeBelongsToBusiness(businessId, input.serviceIds, input.subServiceIds)
 
   const created = await prisma.serviceAddOn.create({
