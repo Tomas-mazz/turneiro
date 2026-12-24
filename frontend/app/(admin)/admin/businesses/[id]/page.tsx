@@ -25,6 +25,7 @@ import {
   deleteAdminEmployee,
 } from '@/lib/api'
 import { BUSINESS_CATEGORIES } from '@/lib/businessCategories'
+import { defaultThemeForCategory } from '@/lib/booking'
 import type {
   AdminBusinessDetail,
   UpdateBusinessBody,
@@ -542,8 +543,9 @@ export default function AdminBusinessPage() {
         category: form.category?.trim(),
         paymentRequired: form.paymentRequired,
         paymentType: form.paymentType,
-        theme: 'DARK',
       }
+      // A new rubro starts with its own default look; otherwise keep the theme the owner chose.
+      if (business && body.category !== business.category) body.theme = defaultThemeForCategory(body.category)
       if (form.description !== undefined) body.description = (form.description ?? '').toString().trim() || null
       if (form.phone !== undefined) body.phone = (form.phone ?? '').toString().trim() || null
       if (form.email !== undefined) body.email = (form.email ?? '').toString().trim() || null
