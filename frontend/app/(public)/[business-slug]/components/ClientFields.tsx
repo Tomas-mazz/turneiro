@@ -1,7 +1,7 @@
 'use client'
 
 const inputClass =
-  'w-full rounded-lg border border-[color:var(--booking-input-border)] bg-[color:var(--booking-input-bg)] px-4 py-3 text-[color:var(--booking-input-text)] placeholder:text-[color:var(--booking-input-placeholder)] focus:outline-none focus:ring-2 focus:ring-[color:var(--booking-border)]'
+  'w-full rounded-[var(--booking-radius-control)] border border-[color:var(--booking-input-border)] bg-[color:var(--booking-input-bg)] px-4 py-3 text-[color:var(--booking-input-text)] placeholder:text-[color:var(--booking-input-placeholder)] focus:outline-none focus:ring-2 focus:ring-[color:var(--booking-border)]'
 const labelClass = 'mb-1.5 block text-sm font-medium text-[color:var(--booking-fg)]'
 
 type ClientFieldsProps = {

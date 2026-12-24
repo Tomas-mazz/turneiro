@@ -1,16 +1,103 @@
 import type { CSSProperties } from 'react'
 import { mixHex, mixTowardBlack } from './colorMix'
-import { isDarkUiForBackground, normalizeHex6 } from './luminance'
+import { isDarkUiForBackground, normalizeHex6, relativeLuminanceFromHex } from './luminance'
+import { SKIN_PALETTES, type BookingSkin } from './bookingSkin'
 import {
   DEFAULT_PUBLIC_PAGE_BG_DARK,
   DEFAULT_PUBLIC_PAGE_BG_LIGHT,
 } from '@/lib/publicPageBackground'
 
+type SkinOptions = {
+  skin?: BookingSkin
+  /** Owner's brand color; replaces the skin accent when set. */
+  brandColor?: string | null
+}
+
 /**
  * CSS custom properties for the public booking shell so text, stepper, cart and controls
  * stay readable on owner-defined background colors.
  */
-export function bookingPageCssVars(backgroundHex: string): CSSProperties {
+export function bookingPageCssVars(
+  backgroundHex: string,
+  { skin = 'CLASSIC', brandColor }: SkinOptions = {}
+): CSSProperties {
+  const base = { ...SHAPE_VARS, ...baseCssVars(backgroundHex) }
+  return skin === 'CLASSIC' ? base : { ...base, ...skinCssVars(backgroundHex, skin, brandColor) }
+}
+
+/** Shape and cover of the classic look; skins override them. */
+const SHAPE_VARS = {
+  '--booking-radius-card': '1rem',
+  '--booking-radius-control': '0.5rem',
+  '--booking-card-shadow': '0 1px 2px 0 rgba(0,0,0,0.05)',
+  '--booking-hero-overlay':
+    'linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.25), rgba(0,0,0,0.8))',
+  '--booking-accent': 'var(--booking-fg)',
+  '--booking-accent-fg': 'var(--booking-page-bg)',
+} as CSSProperties
+
+function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [relativeLuminanceFromHex(a), relativeLuminanceFromHex(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+function skinCssVars(
+  backgroundHex: string,
+  skin: Exclude<BookingSkin, 'CLASSIC'>,
+  brandColor: string | null | undefined
+): CSSProperties {
+  const palette = SKIN_PALETTES[skin]
+  const hex = normalizeHex6(backgroundHex, palette.lightBackground)
+  const dark = isDarkUiForBackground(hex)
+  const defaultAccent = dark ? palette.darkAccent : palette.lightAccent
+  const accent = brandColor ? normalizeHex6(brandColor, defaultAccent) : defaultAccent
+  const accentFg =
+    contrastRatio(accent, '#FFFFFF') >= contrastRatio(accent, palette.darkBackground)
+      ? '#FFFFFF'
+      : palette.darkBackground
+  // Same tint for text, borders and shadows, so nothing reads as plain gray.
+  const ink = (alpha: number) => `rgba(${palette.inkRgb},${alpha})`
+
+  return {
+    '--booking-radius-card': '1.5rem',
+    '--booking-radius-control': '0.875rem',
+    '--booking-card-shadow': dark ? '0 14px 36px -18px rgba(0,0,0,0.6)' : `0 14px 36px -18px ${ink(0.28)}`,
+    '--booking-hero-overlay': `linear-gradient(to bottom, rgba(${palette.overlayRgb},0.45), rgba(${palette.overlayRgb},0.12), rgba(${palette.overlayRgb},0.78))`,
+    '--booking-accent': accent,
+    '--booking-accent-fg': accentFg,
+    '--booking-selected-bg': accent,
+    '--booking-selected-fg': accentFg,
+    '--booking-cta-bg': accent,
+    '--booking-cta-fg': accentFg,
+    '--booking-bullet-fill': accent,
+    ...(dark
+      ? {}
+      : {
+          '--booking-fg': ink(1),
+          '--booking-fg-muted': ink(0.78),
+          '--booking-fg-subtle': ink(0.66),
+          '--booking-fg-heading': ink(0.86),
+          '--booking-border': ink(0.18),
+          '--booking-border-soft': ink(0.1),
+          '--booking-divide': ink(0.12),
+          '--booking-row-hover': ink(0.04),
+          '--booking-control-bg': ink(0.05),
+          '--booking-control-hover': ink(0.1),
+          '--booking-control-text': ink(0.94),
+          '--booking-bullet-border': ink(0.4),
+          '--booking-avatar-bg': mixHex(accent, '#FFFFFF', 0.84),
+          '--booking-avatar-text': ink(0.85),
+          '--booking-link-hover': ink(1),
+          '--booking-input-border': ink(0.24),
+          '--booking-input-text': ink(0.94),
+          '--booking-input-placeholder': ink(0.5),
+          '--booking-card-border': ink(0.1),
+          '--booking-footer-muted': ink(0.7),
+        }),
+  } as CSSProperties
+}
+
+function baseCssVars(backgroundHex: string): CSSProperties {
   const hex = normalizeHex6(backgroundHex, DEFAULT_PUBLIC_PAGE_BG_DARK)
   const dark = isDarkUiForBackground(hex)
 

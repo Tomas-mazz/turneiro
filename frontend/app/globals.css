@@ -305,7 +305,9 @@ h1, h2, h3, h4, h5, h6 {
 .business-font h4,
 .business-font h5,
 .business-font h6 {
-  font-family: var(--font-business, var(--font-montserrat));
+  font-family: var(--font-business-heading, var(--font-business, var(--font-montserrat)));
+  /* Playfair defaults to old-style digits, which look uneven in "1. Servicio". */
+  font-variant-numeric: lining-nums;
 }
 
 /* Thin scrollbar utility (dashboard sidebars, panels). */

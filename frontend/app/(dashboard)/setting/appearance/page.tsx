@@ -6,6 +6,7 @@ import { getBusinessSettings, getMyBusiness, updateBusinessSettings } from '@/li
 import {
   DEFAULT_PUBLIC_PAGE_BG_DARK,
   DEFAULT_PUBLIC_PAGE_BG_LIGHT,
+  defaultPublicPageBackground,
 } from '@/lib/publicPageBackground'
 import { PublicBrandingSection } from '../components/PublicBrandingSection'
 import { PublicDefaultThemeSection } from '../components/PublicDefaultThemeSection'
@@ -23,6 +24,7 @@ const FONT_OPTIONS: { key: FontFamilyKey; label: string; cssVar: string }[] = [
 
 export default function AppearancePage() {
   const [allowBrandingAdvanced, setAllowBrandingAdvanced] = useState<boolean | null>(null)
+  const [category, setCategory] = useState<string | null>(null)
   const [fontFamily, setFontFamily] = useState<FontFamilyKey>('ROBOTO')
   const [bgDarkHex, setBgDarkHex] = useState(DEFAULT_PUBLIC_PAGE_BG_DARK)
   const [bgLightHex, setBgLightHex] = useState(DEFAULT_PUBLIC_PAGE_BG_LIGHT)
@@ -43,6 +45,7 @@ export default function AppearancePage() {
       .then(([b, s]) => {
         const can = b.capabilities?.allowBrandingAdvanced !== false
         setAllowBrandingAdvanced(can)
+        setCategory(b.category)
 
         const next = String((s as any).fontFamily ?? 'ROBOTO').toUpperCase()
         if (FONT_OPTIONS.some((x) => x.key === next)) {
@@ -218,8 +221,8 @@ export default function AppearancePage() {
                   brandColor={publicBrandColor}
                   intensity={publicBrandIntensity}
                   useGradient={publicUseGradient}
-                  legacyDarkHex={bgDarkHex}
-                  legacyLightHex={bgLightHex}
+                  legacyDarkHex={bgDarkHex === DEFAULT_PUBLIC_PAGE_BG_DARK ? defaultPublicPageBackground(true, category) : bgDarkHex}
+                  legacyLightHex={bgLightHex === DEFAULT_PUBLIC_PAGE_BG_LIGHT ? defaultPublicPageBackground(false, category) : bgLightHex}
                   onBrandColor={setPublicBrandColor}
                   onIntensity={setPublicBrandIntensity}
                   onUseGradient={setPublicUseGradient}
@@ -241,7 +244,7 @@ export default function AppearancePage() {
                     {restoringDefaults ? 'Restaurando...' : 'Restaurar colores por defecto'}
                   </button>
                   <p className="mt-2 text-xs text-neutral-500">
-                    Vuelve al estilo original: sin color de marca/gradiente y con fondo oscuro {DEFAULT_PUBLIC_PAGE_BG_DARK} / claro {DEFAULT_PUBLIC_PAGE_BG_LIGHT}.
+                    Vuelve al estilo original: sin color de marca/gradiente y con fondo oscuro {defaultPublicPageBackground(true, category)} / claro {defaultPublicPageBackground(false, category)}.
                   </p>
                 </div>
               </>

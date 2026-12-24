@@ -65,7 +65,7 @@ export function BusinessInfoBar({ business }: { business: Business }) {
   if (!hasHours && !business.phone && !business.address && socials.length === 0) return null
 
   return (
-    <section className="mx-auto w-full max-w-full rounded-2xl border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] px-4 py-1 text-sm text-[color:var(--booking-fg-muted)] shadow-sm md:w-fit md:px-2 md:py-2">
+    <section className="mx-auto w-full max-w-full rounded-[var(--booking-radius-card)] border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] px-4 py-1 text-sm text-[color:var(--booking-fg-muted)] shadow-[shadow:var(--booking-card-shadow)] md:w-fit md:px-2 md:py-2">
       {/* One row on desktop with vertical dividers; stacked rows with horizontal dividers on phones. */}
       <div className="flex flex-col divide-y divide-[color:var(--booking-divide)] md:flex-row md:items-center md:justify-center md:divide-x md:divide-y-0">
           {hasHours && (

@@ -5,7 +5,7 @@
 
 const block = 'animate-pulse rounded-lg bg-[color:var(--booking-control-bg)] motion-reduce:animate-none'
 const card =
-  'rounded-2xl border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] p-4 shadow-sm md:p-5'
+  'rounded-[var(--booking-radius-card)] border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] p-4 shadow-[shadow:var(--booking-card-shadow)] md:p-5'
 
 function CardTitle() {
   return <div className={`${block} mb-4 h-6 w-32`} />

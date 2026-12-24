@@ -37,7 +37,7 @@ import {
   EmployeeProfileCard,
 } from './components'
 import type { CardOrigin } from './components/EmployeeProfileCard'
-import { resolveBookingPageBackground } from '@/lib/booking'
+import { bookingSkinForCategory, resolveBookingPageBackground } from '@/lib/booking'
 
 type ThemeMode = 'DARK' | 'LIGHT'
 /** The whole selection happens in 'booking'; checkout (details + payment) and confirmation get their own screen. */
@@ -69,7 +69,7 @@ function scrollToSection(id: string) {
 }
 
 const sectionCardClass =
-  'rounded-2xl border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] p-4 shadow-sm md:p-5'
+  'rounded-[var(--booking-radius-card)] border border-[color:var(--booking-card-border)] bg-[color:var(--booking-card-bg)] p-4 shadow-[shadow:var(--booking-card-shadow)] md:p-5'
 const sectionTitleClass = 'mb-4 text-lg font-semibold text-[color:var(--booking-fg)]'
 
 export default function BusinessBookingPage() {
@@ -145,12 +145,12 @@ export default function BusinessBookingPage() {
   const toggleTheme = () => setThemeMode((prev) => (prev === 'DARK' ? 'LIGHT' : 'DARK'))
 
   const { pageBackgroundColor, pageBackgroundImage } = useMemo(() => {
-    const derived = resolveBookingPageBackground(isDarkTheme, business?.settings)
+    const derived = resolveBookingPageBackground(isDarkTheme, business?.settings, business?.category)
     return {
       pageBackgroundColor: derived.backgroundHex,
       pageBackgroundImage: derived.backgroundImage,
     }
-  }, [isDarkTheme, business?.settings])
+  }, [isDarkTheme, business?.settings, business?.category])
 
   const goToView = useCallback((next: View) => {
     setView(next)
@@ -699,6 +699,8 @@ export default function BusinessBookingPage() {
     pageBackgroundColor,
     pageBackgroundImage,
     fontFamily: businessFontFamily,
+    skin: bookingSkinForCategory(business.category),
+    brandColor: business.settings?.publicBrandColor,
     onToggleTheme: toggleTheme,
     onOpenLogin: handleOpenLogin,
     onOpenRegister: () => router.push('/register'),
@@ -735,6 +737,7 @@ export default function BusinessBookingPage() {
           topSlot={
             <BusinessHero
               name={business.name}
+              skin={layoutProps.skin}
               description={business.description}
               logo={business.logo}
               coverPhoto={business.coverPhoto}
@@ -777,9 +780,7 @@ export default function BusinessBookingPage() {
                     allowServiceAddOns={business.capabilities?.allowServiceAddOns === true}
                     selectedServices={selectedServices}
                     onSelectServices={handleSelectServices}
-                    primaryColor={primaryColor}
                     pageBackgroundColor={pageBackgroundColor}
-                    isDarkTheme={isDarkTheme}
                   />
                 )}
               </section>

@@ -24,6 +24,7 @@ import {
   updateAdminEmployee,
   deleteAdminEmployee,
 } from '@/lib/api'
+import { BUSINESS_CATEGORIES } from '@/lib/businessCategories'
 import type {
   AdminBusinessDetail,
   UpdateBusinessBody,
@@ -697,11 +698,11 @@ export default function AdminBusinessPage() {
             onChange={handleChange}
             className={`w-full rounded-lg border px-3 py-2 focus:ring-1 ${fieldErrors.category ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-neutral-300 focus:border-neutral-500 focus:ring-neutral-500'}`}
           >
-            <option value="barbershop">Barbería</option>
-            <option value="salon">Salón</option>
-            <option value="wellness">Wellness / estética</option>
-            <option value="spa">Spa</option>
-            <option value="other">Otro</option>
+            {BUSINESS_CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
           </select>
           {fieldErrors.category && (
             <p className="mt-0.5 text-sm text-red-600" role="alert">{fieldErrors.category}</p>

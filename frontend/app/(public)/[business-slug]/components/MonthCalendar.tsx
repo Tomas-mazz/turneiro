@@ -51,7 +51,7 @@ export function MonthCalendar({
   ]
 
   const navBtn =
-    'flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--booking-border)] bg-[color:var(--booking-control-bg)] text-[color:var(--booking-control-text)] transition-colors hover:bg-[color:var(--booking-control-hover)] disabled:cursor-not-allowed disabled:opacity-40'
+    'flex h-9 w-9 items-center justify-center rounded-[var(--booking-radius-control)] border border-[color:var(--booking-border)] bg-[color:var(--booking-control-bg)] text-[color:var(--booking-control-text)] transition-colors hover:bg-[color:var(--booking-control-hover)] disabled:cursor-not-allowed disabled:opacity-40'
 
   return (
     <div className={disabled ? 'pointer-events-none opacity-50' : undefined} aria-disabled={disabled}>
@@ -101,7 +101,7 @@ export function MonthCalendar({
               onClick={() => onSelectDate(key)}
               aria-pressed={selected}
               aria-label={date.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })}
-              className={`aspect-square rounded-lg text-sm font-medium transition-colors ${
+              className={`aspect-square rounded-[var(--booking-radius-control)] text-sm font-medium transition-colors ${
                 selected
                   ? 'bg-[color:var(--booking-selected-bg)] text-[color:var(--booking-selected-fg)]'
                   : bookable

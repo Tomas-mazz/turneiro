@@ -11,9 +11,7 @@ type ServicePickerProps = {
   allowServiceAddOns?: boolean
   selectedServices: ServiceOption[]
   onSelectServices: (next: ServiceOption[]) => void
-  primaryColor: string
   pageBackgroundColor: string
-  isDarkTheme?: boolean
 }
 
 type AddOnModalState = {
@@ -30,9 +28,7 @@ export function ServicePicker({
   allowServiceAddOns = false,
   selectedServices,
   onSelectServices,
-  primaryColor,
   pageBackgroundColor,
-  isDarkTheme = true,
 }: ServicePickerProps) {
   const serviceNameColor = 'text-[color:var(--booking-fg)]'
   const serviceMetaColor = 'text-[color:var(--booking-fg-muted)]'
@@ -118,9 +114,7 @@ export function ServicePicker({
         <BookingAddOnsModal
           open
           items={addOnModal.items}
-          primaryColor={primaryColor}
           pageBackgroundColor={pageBackgroundColor}
-          isDarkTheme={isDarkTheme}
           onClose={() => {
             const row = commitPendingWithAddOns(addOnModal.pending, undefined)
             if (addOnModal.baseBeforeAppend === null) onSelectServices([row])

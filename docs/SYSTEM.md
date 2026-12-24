@@ -79,7 +79,7 @@ Provisioning: platform/shop users are created by admin/seller/setup flows — no
 
 Source of truth: `backend/src/lib/industryCapabilities.ts`. Backend must enforce; UI should mirror for UX only.
 
-Known categories in mapping today include `barbershop`, `wellness`, `salon` (see file for exact flags). New industries = extend the map deliberately (Stage A). DB-driven industries are a later stage.
+Known categories in mapping today include `barbershop`, `salon`, `manicure`, `wellness` (see file for exact flags). New industries = extend the map deliberately (Stage A). DB-driven industries are a later stage.
 
 ## Availability mental model
 

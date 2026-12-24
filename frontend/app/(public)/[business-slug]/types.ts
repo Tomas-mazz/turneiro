@@ -20,6 +20,7 @@ export type Business = {
   id: string
   name: string
   slug: string
+  category?: string | null
   description: string | null
   logo?: string | null
   coverPhoto: string | null

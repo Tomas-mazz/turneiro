@@ -15,7 +15,7 @@ type TeamStripProps = {
 }
 
 const cardBase =
-  'group relative flex w-[112px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border bg-[color:var(--booking-card-bg)] shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:scale-[1.04] hover:shadow-xl motion-reduce:transform-none md:w-[128px]'
+  'group relative flex w-[112px] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--booking-radius-card)] border bg-[color:var(--booking-card-bg)] shadow-[shadow:var(--booking-card-shadow)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:scale-[1.04] hover:shadow-xl motion-reduce:transform-none md:w-[128px]'
 
 /** Team picker: the client must choose who does the job before anything else. */
 export function TeamStrip({ employees, selectedEmployeeId, onSelect, onOpenProfile, title }: TeamStripProps) {
@@ -34,7 +34,7 @@ export function TeamStrip({ employees, selectedEmployeeId, onSelect, onOpenProfi
               key={emp.id}
               className={`${cardBase} ${
                 selected
-                  ? 'border-[color:var(--booking-fg)] ring-1 ring-[color:var(--booking-fg)]'
+                  ? 'border-[color:var(--booking-accent)] ring-1 ring-[color:var(--booking-accent)]'
                   : 'border-[color:var(--booking-card-border)] hover:border-[color:var(--booking-border)]'
               }`}
             >
@@ -45,7 +45,7 @@ export function TeamStrip({ employees, selectedEmployeeId, onSelect, onOpenProfi
                 className="flex flex-col text-left"
               >
                 {selected && (
-                  <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[color:var(--booking-fg)] text-[color:var(--booking-page-bg)]">
+                  <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[color:var(--booking-accent)] text-[color:var(--booking-accent-fg)]">
                     <Check className="h-4 w-4" aria-hidden />
                   </span>
                 )}

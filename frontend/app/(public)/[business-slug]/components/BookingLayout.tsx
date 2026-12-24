@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import { BookingHeader } from './BookingHeader'
 import { LegalFooter } from './LegalFooter'
 import type { AuthUser } from '@/lib/auth'
-import { bookingPageCssVars } from '@/lib/booking'
+import { bookingPageCssVars, type BookingSkin } from '@/lib/booking'
 import {
   DEFAULT_PUBLIC_PAGE_BG_DARK,
   DEFAULT_PUBLIC_PAGE_BG_LIGHT,
@@ -19,6 +19,9 @@ type BookingLayoutProps = {
   /** Optional subtle gradient for the booking background. */
   pageBackgroundImage?: string
   fontFamily?: string | null
+  /** Look of the page for the business's rubro. */
+  skin?: BookingSkin
+  brandColor?: string | null
   onToggleTheme?: () => void
   onGoToServices: () => void
   onOpenLogin?: () => void
@@ -47,6 +50,8 @@ export function BookingLayout({
   pageBackgroundColor,
   pageBackgroundImage,
   fontFamily = 'ROBOTO',
+  skin = 'CLASSIC',
+  brandColor,
   onToggleTheme,
   onGoToServices,
   onOpenLogin,
@@ -61,16 +66,21 @@ export function BookingLayout({
     pageBackgroundColor ?? (isDarkTheme ? DEFAULT_PUBLIC_PAGE_BG_DARK : DEFAULT_PUBLIC_PAGE_BG_LIGHT)
   const fontVar = FONT_CSS_VAR_BY_KEY[String(fontFamily || 'ROBOTO').toUpperCase()] ?? FONT_CSS_VAR_BY_KEY.ROBOTO
 
+  // Beauty rubros get serif headings until the owner picks a font of their own.
+  const headingFontVar =
+    skin !== 'CLASSIC' && fontVar === FONT_CSS_VAR_BY_KEY.ROBOTO ? FONT_CSS_VAR_BY_KEY.PLAYFAIR : fontVar
+
   const surfaceStyle = useMemo(
     () => ({
       backgroundColor: bgColor,
       ...(pageBackgroundImage ? { backgroundImage: pageBackgroundImage } : {}),
       backgroundRepeat: 'no-repeat',
       backgroundSize: 'cover',
-      ...bookingPageCssVars(bgColor),
+      ...bookingPageCssVars(bgColor, { skin, brandColor }),
       ['--font-business' as string]: fontVar,
+      ['--font-business-heading' as string]: headingFontVar,
     }),
-    [bgColor, fontVar, pageBackgroundImage]
+    [bgColor, brandColor, fontVar, headingFontVar, pageBackgroundImage, skin]
   )
 
   const headerProps = {
