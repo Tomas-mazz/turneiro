@@ -781,6 +781,7 @@ export default function BusinessBookingPage() {
                     selectedServices={selectedServices}
                     onSelectServices={handleSelectServices}
                     pageBackgroundColor={pageBackgroundColor}
+                    compact={layoutProps.skin !== 'CLASSIC'}
                   />
                 )}
               </section>

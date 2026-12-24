@@ -12,6 +12,8 @@ type ServicePickerProps = {
   selectedServices: ServiceOption[]
   onSelectServices: (next: ServiceOption[]) => void
   pageBackgroundColor: string
+  /** Two-line rows, so longer service lists fit on screen. */
+  compact?: boolean
 }
 
 type AddOnModalState = {
@@ -29,6 +31,7 @@ export function ServicePicker({
   selectedServices,
   onSelectServices,
   pageBackgroundColor,
+  compact = false,
 }: ServicePickerProps) {
   const serviceNameColor = 'text-[color:var(--booking-fg)]'
   const serviceMetaColor = 'text-[color:var(--booking-fg-muted)]'
@@ -149,7 +152,7 @@ export function ServicePicker({
               const serviceShort = s.shortDescription?.trim() || ''
 
               return (
-                <li key={s.id} className="py-1">
+                <li key={s.id} className={compact ? undefined : 'py-1'}>
                   {/* Parent service row */}
                   <button
                     type="button"
@@ -178,10 +181,12 @@ export function ServicePicker({
                         }
                       }
                     }}
-                    className={`flex w-full items-start gap-4 py-4 pl-1 pr-4 text-left transition-colors md:py-5 md:gap-5 ${serviceRowHover}`}
+                    className={`flex w-full items-start text-left transition-colors ${
+                      compact ? 'gap-3 px-1 py-2.5' : 'gap-4 py-4 pl-1 pr-4 md:gap-5 md:py-5'
+                    } ${serviceRowHover}`}
                   >
                     <span
-                      className={`mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${bulletBorder}`}
+                      className={`${compact ? 'mt-0.5' : 'mt-1.5'} flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${bulletBorder}`}
                       aria-hidden
                     >
                       {(directSelected || serviceSelected || (hasSubServices && isSubListOpen) || isActiveParent) && (
@@ -189,22 +194,38 @@ export function ServicePicker({
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className={`min-w-0 truncate text-base font-medium md:text-lg ${serviceNameColor}`}>
-                          {s.name}
-                        </span>
-                      </div>
+                      {compact ? (
+                        <>
+                          <div className={`flex items-start justify-between gap-3 text-[15px] font-medium leading-6 ${serviceNameColor}`}>
+                            <span className="min-w-0">{s.name}</span>
+                            {!hasSubServices && <span className="shrink-0">$ {s.price.toFixed(0)}</span>}
+                          </div>
+                          {(!hasSubServices || serviceShort) && (
+                            <p className={`truncate text-xs leading-5 ${serviceMetaColor}`}>
+                              {[hasSubServices ? '' : formatEstimatedDuration(s), serviceShort]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </p>
+                          )}
+                        </>
+                      ) : (
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span className={`min-w-0 truncate text-base font-medium md:text-lg ${serviceNameColor}`}>
+                            {s.name}
+                          </span>
+                        </div>
+                      )}
                       {/* If the service has subservices, we don't show duration/price here */}
-                      {!hasSubServices && (
+                      {!compact && !hasSubServices && (
                         <p className={`mt-1 text-sm md:text-base ${serviceMetaColor}`}>
                           {formatEstimatedDuration(s)}
                         </p>
                       )}
-                      {serviceShort && (
+                      {!compact && serviceShort && (
                         <p className={`mt-2 text-xs md:text-sm ${serviceMetaColor}`}>{serviceShort}</p>
                       )}
                     </div>
-                    {!hasSubServices && (
+                    {!compact && !hasSubServices && (
                       <span
                         className={`ml-6 shrink-0 pr-2 text-base font-medium md:text-lg ${serviceNameColor}`}
                       >
