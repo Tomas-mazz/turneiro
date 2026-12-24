@@ -10,21 +10,19 @@ type TeamStripProps = {
   onSelect: (employeeId: string) => void
   /** "Ver perfil" opens the professional's profile, flying out of the card's position. */
   onOpenProfile: (employeeId: string, origin: { x: number; y: number; width: number; height: number }) => void
-  /** Section heading, numbered by the page (the team is the first step). */
-  title: string
 }
 
 const cardBase =
   'group relative flex w-[112px] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--booking-radius-card)] border bg-[color:var(--booking-card-bg)] shadow-[shadow:var(--booking-card-shadow)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:scale-[1.04] hover:shadow-xl motion-reduce:transform-none md:w-[128px]'
 
-/** Team picker: the client must choose who does the job before anything else. A single professional comes already selected. */
-export function TeamStrip({ employees, selectedEmployeeId, onSelect, onOpenProfile, title }: TeamStripProps) {
+/** Team picker: the client must choose who does the job before anything else. With a single one, see SoloProfessional. */
+export function TeamStrip({ employees, selectedEmployeeId, onSelect, onOpenProfile }: TeamStripProps) {
   if (employees.length === 0) return null
 
   return (
     <section id="booking-team" className="scroll-mt-4" aria-labelledby="team-title">
       <h2 id="team-title" className="mb-3 text-lg font-semibold text-[color:var(--booking-fg)] md:text-center md:text-xl">
-        {title}
+        1. Elegí tu profesional
       </h2>
       <div className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 pt-2 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
         {employees.map((emp) => {
